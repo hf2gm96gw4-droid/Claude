@@ -1,7 +1,7 @@
 #!/bin/sh
 # Sony Bravia (Android TV / Google TV) entschlacken – POSIX sh, läuft in iSH
-# Aufruf: sh sony-max.sh <IP>     Rückgängig: sh sony-max.sh <IP> restore
-IP="${1:?IP fehlt}"; D="$IP:5555"; LOG=~/sony-disabled.txt
+# Aufruf: [PORT=xxxxx] sh sony-max.sh <IP>   (PORT bei kabellosem Debugging)   Rückgängig: ... <IP> restore
+IP="${1:?IP fehlt}"; D="$IP:${PORT:-5555}"; LOG=~/sony-disabled.txt
 STREAMING=0   # 1 = auch vorinstallierte Streaming-Apps deaktivieren
 ASSISTANT=1   # 0 = Google Assistant behalten (Mikrofon-Taste)
 adb connect "$D" >/dev/null; adb -s "$D" get-state >/dev/null 2>&1 || { echo "Keine Verbindung"; exit 1; }
